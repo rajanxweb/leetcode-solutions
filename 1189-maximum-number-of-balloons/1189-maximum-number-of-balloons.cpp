@@ -2,12 +2,7 @@ class Solution {
 public:
     int maxNumberOfBalloons(string text) {
         int count = INT_MAX;
-        unordered_set<char> us;
-        us.insert('b');
-        us.insert('a');
-        us.insert('l');
-        us.insert('o');
-        us.insert('n');
+        unordered_set<char> us = {'b','a','l','o','n'};
         unordered_map<char, int> seen;
         for(char c:text){
             seen[c]++;
