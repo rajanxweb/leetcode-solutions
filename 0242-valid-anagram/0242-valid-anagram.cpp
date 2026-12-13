@@ -10,7 +10,7 @@ public:
             vec[s[i] - 'a']++;
             vec2[t[i] -'a']++;
         }
-        for(int i=0; i<25; i++){
+        for(int i=0; i<26; i++){
             if(vec[i] != vec2[i]){
                 return false;
             }
