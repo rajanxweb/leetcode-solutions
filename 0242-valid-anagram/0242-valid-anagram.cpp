@@ -1,11 +1,22 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) {
-        sort(s.begin(), s.end());
-        sort(t.begin(), t.end());
-        if(s==t){
-            return true;
+        if(s.size()!= t.size()){
+            return false;
         }
-        return false;
+        vector<int> vec(26, 0);
+        vector<int> vec2(26, 0);
+        for(int i=0; i<s.size(); i++){
+            vec[s[i] - 'a']++;
+            vec2[t[i] -'a']++;
+        }
+        for(int i=0; i<25; i++){
+            if(vec[i] != vec2[i]){
+                return false;
+            }
+        }
+        return true;
+        
+
     }
 };
