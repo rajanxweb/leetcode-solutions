@@ -1,25 +1,28 @@
 class Solution {
 public:
     bool isPalindrome(string s) {
-        int i=0;
-        int j=s.size()-1;
-        while(i<j){
-            if(!isalnum(s[i])){
-                i++;
-                continue;
-            }
-            if(!isalnum(s[j])){
-                j--;
-                continue;
-            }
-            
-            if(tolower(s[i]) != tolower(s[j])){
-                return false;
-            }
-            i++;
-            j--;
+       string temp = "";
+       for(int i=0; i<s.size(); i++){
+        if(s[i]>='A' && s[i]<='Z'){
+            char c = tolower(s[i]);
+            temp.push_back(c);
         }
-        return true;
-        
+        else if((s[i] >='a' && s[i]<='z') || (s[i]>='0' && s[i]<='9')){
+            temp.push_back(s[i]);
+        }
+        else{
+            continue;
+        }
+       }
+       int i=0; 
+       int j=temp.size()-1;
+       while(i<j){
+        if(temp[i] != temp[j]){
+            return false;
+        }
+        i++;
+        j--;
+       }
+       return true;
     }
 };
